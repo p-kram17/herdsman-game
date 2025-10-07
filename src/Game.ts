@@ -9,14 +9,14 @@ import { Vector2D } from './utils/Vector2D';
 export class Game {
   private app: Application;
   private gameContainer: Container;
-  private hero: Hero;
-  private animals: Animal[] = [];
-  private yard: Yard;
   private scoreManager: ScoreManager;
-  private scoreText: Text;
-  private collectedText: Text;
-  private messageText: Text;
   private animalSpawner: AnimalSpawner;
+  private hero!: Hero;
+  private yard!: Yard;
+  private scoreText!: Text;
+  private collectedText!: Text;
+  private messageText!: Text;
+  private animals: Animal[] = [];
 
   constructor(app: Application) {
     this.app = app;
@@ -85,17 +85,17 @@ export class Game {
   }
 
   public spawnAnimal(): void {
-    const x = Math.random() * 700 + 50;
-    const y = Math.random() * 500 + 50;
-    const animal = new Animal(x, y, 10);
-    this.animals.push(animal);
-    this.gameContainer.addChild(animal.getGraphics());
+  const x = Math.random() * 700 + 50;
+  const y = Math.random() * 500 + 50;
+  const animal = new Animal(x, y, 10);
+  this.animals.push(animal);
+  this.gameContainer.addChild(animal.getGraphics());
   }
 
   private setupEventListeners(): void {
     this.app.stage.eventMode = 'static';
     this.app.stage.hitArea = this.app.screen;
-    this.app.stage.on('pointerdown', (event) => {
+    this.app.stage.on('pointerdown', (event: any) => {
       const pos = event.global;
       this.hero.moveTo(new Vector2D(pos.x, pos.y));
     });
@@ -109,7 +109,7 @@ export class Game {
     this.hero.update(delta);
     this.animalSpawner.update(delta);
 
-    this.animals.forEach((animal) => {
+    this.animals.forEach((animal: Animal) => {
       animal.update(delta, this.hero);
 
       if (animal.isInYard(this.yard) && !animal.isScored()) {
@@ -132,7 +132,7 @@ export class Game {
     const collectionRadius = 30;
     const maxGroupSize = 5;
 
-    this.animals.forEach((animal) => {
+    this.animals.forEach((animal: Animal) => {
       if (!animal.isFollowing() && this.hero.getFollowerCount() < maxGroupSize) {
         const distance = Vector2D.distance(this.hero.getPosition(), animal.getPosition());
         if (distance < collectionRadius) {
@@ -144,7 +144,7 @@ export class Game {
   }
 
   private removeCompletedAnimals(): void {
-    this.animals = this.animals.filter((animal) => {
+    this.animals = this.animals.filter((animal: Animal) => {
       if (animal.shouldBeRemoved()) {
         this.gameContainer.removeChild(animal.getGraphics());
         this.hero.removeFollower();
